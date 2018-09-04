@@ -18,3 +18,6 @@ TCP中FLAG字段位码即tcp标志位，有6种标示：SYN(synchronous建立联
 客户端再次发送确认包(ACK)，SYN 标志位为0，ACK 标志位为1，并且把服务器发来 ACK 的序号字段y+1，放在确定字段中发送给对方,发送完毕后，客户端进入 ESTABLISHED 状态，当服务器端接收到这个包后确认Seq值与ACK=1后也进入 ESTABLISHED 状态，TCP 握手结束。
 
 三次握手的过程的示意图如下：
+
+![](images/tcp-connection-made-three-way-handshake.png)
+
