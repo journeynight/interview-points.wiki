@@ -24,6 +24,7 @@ TCP中FLAG字段位码即tcp标志位，有6种标示：SYN(synchronous建立联
 ### 四次挥手
 
 TCP 的连接的拆除需要发送四个包，因此称为四次挥手(Four-way handshake)，也叫做改进的三次握手。客户端或服务器均可主动发起挥手动作，在 socket 编程中，任何一方执行 close() 操作即可产生挥手操作。
+
 第一次挥手(FIN=1，seq=x)
 
 假设客户端想要关闭连接，客户端发送一个 FIN 标志位置为1的包，表示自己已经没有数据可以发送了，但是仍然可以接受数据。
@@ -54,3 +55,6 @@ TCP 的连接的拆除需要发送四个包，因此称为四次挥手(Four-way 
 
 ![](images/tcp-connection-closed-four-way-handshake.png)
 
+**Client为什么等待2MSL，从TIME_WAIT到CLOSE？**
+
+在Client发送出最后的ACK回复，但该ACK可能丢失。Server如果没有收到ACK，将不断重复发送FIN片段。所以Client不能立即关闭，它必须确认Server接收到了该ACK。Client会在发送出ACK之后进入到TIME_WAIT状态。Client会设置一个计时器，等待2MSL的时间。如果在该时间内再次收到FIN，那么Client会重发ACK并再次等待2MSL。所谓的2MSL是两倍的MSL(Maximum Segment Lifetime)。MSL指一个片段在网络中最大的存活时间，2MSL就是一个发送和一个回复所需的最大时间。如果直到2MSL，Client都没有再次收到FIN，那么Client推断ACK已经被成功接收，则结束TCP连接。
