@@ -1,0 +1,1 @@
+本文讨论的背景是Linux环境下的network IO。
