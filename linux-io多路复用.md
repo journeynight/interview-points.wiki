@@ -112,46 +112,47 @@ ET模式：
 如果我们在第1步将RFD添加到epoll描述符的时候使用了EPOLLET标志，那么在第5步调用epoll_wait(2)之后将有可能会挂起，因为剩余的数据还存在于文件的输入缓冲区内，而且数据发出端还在等待一个针对已经发出数据的反馈信息。只有在监视的文件句柄上发生了某个事件的时候 ET 工作模式才会汇报事件。因此在第5步的时候，调用者可能会放弃等待仍在存在于文件输入缓冲区内的剩余数据。
 
 当使用epoll的ET模型来工作时，当产生了一个EPOLLIN事件后，读数据的时候需要考虑的是当recv()返回的大小如果等于请求的大小，那么很有可能是缓冲区还有数据未读完，也意味着该次事件还没有处理完，所以还需要再次读取：
-while(rs){
 
-  buflen = recv(activeevents[i].data.fd, buf, sizeof(buf), 0);
+    while(rs){
 
-  if(buflen < 0){
+      buflen = recv(activeevents[i].data.fd, buf, sizeof(buf), 0);
 
-    // 由于是非阻塞的模式,所以当errno为EAGAIN时,表示当前缓冲区已无数据可读
+      if(buflen < 0){
 
-    // 在这里就当作是该次事件已处理处.
+        // 由于是非阻塞的模式,所以当errno为EAGAIN时,表示当前缓冲区已无数据可读
 
-    if(errno == EAGAIN){
+       // 在这里就当作是该次事件已处理处.
 
-        break;
+       if(errno == EAGAIN){
 
-    }
+          break;
 
-    else{
+      }
+
+      else{
 
         return;
+      }
+
     }
 
+    else if(buflen == 0){
+
+       // 这里表示对端的socket已正常关闭.
+
+    }
+
+   if(buflen == sizeof(buf){
+
+        rs = 1;   // 需要再次读取
+   }
+
+   else{
+
+        rs = 0;
+   }
+
   }
-
-  else if(buflen == 0){
-
-     // 这里表示对端的socket已正常关闭.
-
-  }
-
- if(buflen == sizeof(buf){
-
-      rs = 1;   // 需要再次读取
- }
-
- else{
-
-      rs = 0;
- }
-
-}
 _**Linux中的EAGAIN含义**_
 
 Linux环境下开发经常会碰到很多错误(设置errno)，其中EAGAIN是其中比较常见的一个错误(比如用在非阻塞操作中)。
