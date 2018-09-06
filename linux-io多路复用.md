@@ -35,7 +35,9 @@ epoll是在2.6内核中提出的，是之前的select和poll的增强版本。�
 epoll操作过程需要三个接口，分别如下：
 
 int epoll_create(int size)；//创建一个epoll的句柄，size用来告诉内核这个监听的数目一共有多大
+
 int epoll_ctl(int epfd, int op, int fd, struct epoll_event *event)；
+
 int epoll_wait(int epfd, struct epoll_event * events, int maxevents, int timeout);
 
 1. int epoll_create(int size);
@@ -90,6 +92,7 @@ ET(edge-triggered)是高速工作方式，只支持no-block socket。在这种�
 ET模式在很大程度上减少了epoll事件被重复触发的次数，因此效率要比LT模式高。epoll工作在ET模式的时候，必须使用非阻塞套接口，以避免由于一个文件句柄的阻塞读/阻塞写操作把处理多个文件描述符的任务饿死。
 
 假如有这样一个例子：
+
 1. 我们已经把一个用来从管道中读取数据的文件句柄(RFD)添加到epoll描述符
 2. 这个时候从管道的另一端被写入了2KB的数据
 3. 调用epoll_wait(2)，并且它会返回RFD，说明它已经准备好读取操作
@@ -102,8 +105,8 @@ LT模式：
 ET模式：
 如果我们在第1步将RFD添加到epoll描述符的时候使用了EPOLLET标志，那么在第5步调用epoll_wait(2)之后将有可能会挂起，因为剩余的数据还存在于文件的输入缓冲区内，而且数据发出端还在等待一个针对已经发出数据的反馈信息。只有在监视的文件句柄上发生了某个事件的时候 ET 工作模式才会汇报事件。因此在第5步的时候，调用者可能会放弃等待仍在存在于文件输入缓冲区内的剩余数据。
 
-当使用epoll的ET模型来工作时，当产生了一个EPOLLIN事件后，
-读数据的时候需要考虑的是当recv()返回的大小如果等于请求的大小，那么很有可能是缓冲区还有数据未读完，也意味着该次事件还没有处理完，所以还需要再次读取：
+当使用epoll的ET模型来工作时，当产生了一个EPOLLIN事件后，读数据的时候需要考虑的是当recv()返回的大小如果等于请求的大小，那么很有可能是缓冲区还有数据未读完，也意味着该次事件还没有处理完，所以还需要再次读取：
+
 while(rs){
   buflen = recv(activeevents[i].data.fd, buf, sizeof(buf), 0);
   if(buflen < 0){
@@ -127,7 +130,8 @@ while(rs){
       rs = 0;
  }
 }
-Linux中的EAGAIN含义
+
+_**Linux中的EAGAIN含义**_
 Linux环境下开发经常会碰到很多错误(设置errno)，其中EAGAIN是其中比较常见的一个错误(比如用在非阻塞操作中)。
 从字面上来看，是提示再试一次。这个错误经常出现在当应用程序进行一些非阻塞(non-blocking)操作(对文件或socket)的时候。
 
