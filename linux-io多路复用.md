@@ -142,17 +142,17 @@ ET模式：
 
     }
 
-   if(buflen == sizeof(buf){
+     if(buflen == sizeof(buf){
 
-        rs = 1;   // 需要再次读取
-   }
+          rs = 1;   // 需要再次读取
+     } 
 
-   else{
+     else{
 
-        rs = 0;
-   }
+          rs = 0;
+     }
 
-  }
+    }
 _**Linux中的EAGAIN含义**_
 
 Linux环境下开发经常会碰到很多错误(设置errno)，其中EAGAIN是其中比较常见的一个错误(比如用在非阻塞操作中)。
