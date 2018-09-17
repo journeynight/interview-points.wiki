@@ -12,13 +12,13 @@ _**结构实现**_
 
 具体如下：
 
-list<string> m_list;//链表来保存实际数据
+    list<string> m_list;//链表来保存实际数据
 
-typedef unordered_map<string, list<string>::iterator> Map_t;
+    typedef unordered_map<string, list<string>::iterator> Map_t;
 
-Map_t map_t;//保存每个数据在链表中的位置
+    Map_t map_t;//保存每个数据在链表中的位置
 
-int m_capacity;//表示链表的最大容量
+    int m_capacity;//表示链表的最大容量
 
 每次查询一个数据时，我们先判断是否在链表中，若在链表中，我们需要将其移动到链表的首部(或者尾部)
 
@@ -33,7 +33,7 @@ int m_capacity;//表示链表的最大容量
         map_t[key] = promote(iter->second);//有的话移动元素到队尾
 
         return *map_t[key];
-   }
+    }
 
     list<string>::iterator promote(list<string>::iterator iter)
     {
@@ -76,6 +76,6 @@ int m_capacity;//表示链表的最大容量
             }
         }
 
-}
-
+    }
+ 
 上述几个操作基本可以表示出我们常用的cache缓存，实际设计中单链表可能还会换成双向链表等….
