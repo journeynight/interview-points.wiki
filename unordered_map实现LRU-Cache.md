@@ -24,8 +24,8 @@ int m_capacity;//表示链表的最大容量
 
 具体如下：
 
-string get(string key)
-{
+    string get(string key)
+    {
         Map_t::iterator iter = map_t.find(key);//查询
 
         if(iter == map_t.end()) return "";//没有返回空
@@ -33,16 +33,16 @@ string get(string key)
         map_t[key] = promote(iter->second);//有的话移动元素到队尾
 
         return *map_t[key];
-}
+   }
 
-list<string>::iterator promote(list<string>::iterator iter)
-{
-    list<string>::iterator newIter=m_list.insert(m_list.end(),*iter);//在队尾插入元素
+    list<string>::iterator promote(list<string>::iterator iter)
+    {
+        list<string>::iterator newIter=m_list.insert(m_list.end(),*iter);//在队尾插入元素
     
-    m_list.erase(iter);//删除原位置的元素
+        m_list.erase(iter);//删除原位置的元素
 
-    return newIter;//返回新位置
-}
+        return newIter;//返回新位置
+    }
 
 要将新的数据插入到缓存中时：
 
@@ -53,16 +53,16 @@ list<string>::iterator promote(list<string>::iterator iter)
 
 具体实现如下：
 
-void set(string key)
-{
-    Map_t::iterator iter = map_t.find(key);
+    void set(string key)
+    {
+        Map_t::iterator iter = map_t.find(key);
     
-    if(iter != map_t.end()) 
-    {
-        map_t[key] = promote(iter->second);//设置到队头
-    }
-    else
-    {
+        if(iter != map_t.end()) 
+        {
+            map_t[key] = promote(iter->second);//设置到队头
+        }
+        else
+       {
             if(m_list.size() < m_capacity)
             {
                 map_t[key] = m_list.insert(m_list.end(),key); //插入到队头
