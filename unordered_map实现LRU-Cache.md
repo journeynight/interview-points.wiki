@@ -11,9 +11,13 @@ _**结构实现**_
 而最终我们选择使用链表来存储所有的缓存数据(以下假设数据是string),并用一个map来保存每个数据以及其在链表中的位置。利用map我们可以每次快速判断新来的数据是否在缓存中。
 
 具体如下：
+
 list<string> m_list;//链表来保存实际数据
+
 typedef unordered_map<string, list<string>::iterator> Map_t;
+
 Map_t map_t;//保存每个数据在链表中的位置
+
 int m_capacity;//表示链表的最大容量
 
 每次查询一个数据时，我们先判断是否在链表中，若在链表中，我们需要将其移动到链表的首部(或者尾部)
