@@ -16,7 +16,9 @@ typedef unordered_map<string, list<string>::iterator> Map_t;
 Map_t map_t;//保存每个数据在链表中的位置
 int m_capacity;//表示链表的最大容量
 
-每次查询一个数据时，我们先判断是否在链表中，若在链表中，我们需要将其移动到链表的首部(或者尾部),具体如下：
+每次查询一个数据时，我们先判断是否在链表中，若在链表中，我们需要将其移动到链表的首部(或者尾部)
+具体如下：
+
 string get(string key)
 {
         Map_t::iterator iter = map_t.find(key);//查询
@@ -27,13 +29,13 @@ string get(string key)
 
         return *map_t[key];
 }
-
 list<string>::iterator promote(list<string>::iterator iter)
 {
     list<string>::iterator newIter=m_list.insert(m_list.end(),*iter);//在队尾插入元素
         m_list.erase(iter);//删除原位置的元素
         return newIter;//返回新位置
 }
+
 要将新的数据插入到缓存中时：
 
 我们先判断是否存在链表中，若有，则直接将其设置到队尾
@@ -42,6 +44,7 @@ list<string>::iterator promote(list<string>::iterator iter)
 若大于等于m_capacity，那么需要将链表中队头元素删掉，然后在队尾插入新的元素
 
 具体实现如下：
+
 void set(string key)
     {
         Map_t::iterator iter = map_t.find(key);
@@ -62,4 +65,5 @@ void set(string key)
         }
 
     }
+
 上述几个操作基本可以表示出我们常用的cache缓存，实际设计中单链表可能还会换成双向链表等….
